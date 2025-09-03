@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dog Rescue Center</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #92b1d0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ad2529;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: 50px;
+    }
+
+    #search, #dogForm input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 60%;
+      font-size: 16px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+    }
+
+    #dogForm button {
+      display: block;
+      margin: 20px auto;
+      padding: 20px 30px;
+      background-color: #beb247;
+      color: rgb(14, 2, 2);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 20px;
+    }
+
+    .dog-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .dog-card {
+      background: rgb(255, 255, 255);
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      width: 200px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .dog-card:hover {
+      transform: scale(1.05);
+    }
+
+    .dog-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .dog-card h3 {
+      margin: 10px 0 5px;
+      color: #34495e;
+    }
+
+    .dog-card p {
+      margin: 0;
+      color: #7f8c8d;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐶 Welcome to Dog Rescue Center</h1>
+
+  <input type="text" id="search" placeholder="Search by dog name...">
+
+  <form id="dogForm">
+    <input type="text" id="dogName" placeholder="Dog Name" required />
+    <input type="text" id="dogBreed" placeholder="Breed" required />
+    <input type="text" id="dogImage" placeholder="Image URL" required />
+    <button type="submit">Add Dog</button>
+  </form>
+
+  <div class="dog-container" id="dogContainer"></div>
+
+  <script>
+    let dogs = [
+      { name: "Bella", breed: "Golden Retriever", image: "https://placedog.net/400?id=10" },
+      { name: "Charlie", breed: "Poodle", image: "https://placedog.net/400?id=20" },
+      { name: "Rocky", breed: "Bulldog", image: "https://placedog.net/400?id=30" },
+      { name: "Milo", breed: "Dalmatian", image: "https://placedog.net/400?id=40" },
+      { name: "Daisy", breed: "Shih Tzu", image: "https://placedog.net/400?id=50" }
+    ];
+
+    const container = document.getElementById("dogContainer");
+    const searchInput = document.getElementById("search");
+    const dogForm = document.getElementById("dogForm");
+
+    function renderDogs(filter = "") {
+      container.innerHTML = "";
+      const filteredDogs = dogs.filter(dog =>
+        dog.name.toLowerCase().includes(filter.toLowerCase())
+      );
+      filteredDogs.forEach(dog => {
+        const card = document.createElement("div");
+        card.className = "dog-card";
+        card.innerHTML = `
+          <img src="${dog.image}" alt="${dog.name}" />
+          <h3>${dog.name}</h3>
+          <p>${dog.breed}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      renderDogs(searchInput.value);
+    });
+
+    dogForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("dogName").value.trim();
+      const breed = document.getElementById("dogBreed").value.trim();
+      const image = document.getElementById("dogImage").value.trim();
+
+      if (name && breed && image) {
+        dogs.push({ name, breed, image });
+        renderDogs(searchInput.value);
+        dogForm.reset();
+        alert(`${name} has been added to the rescue list!`);
+      }
+    });
+
+    renderDogs();
+  </script>
+</body>
+</html>
